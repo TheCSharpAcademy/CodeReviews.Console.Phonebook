@@ -8,18 +8,8 @@ public class Program
 {
     static async Task Main(string[] args)
     {
-        var configuration = new ConfigurationBuilder()
-        .SetBasePath(AppContext.BaseDirectory)
-        .AddJsonFile("appsettings.json", optional: false)
-        .Build();
-
-        var tcsaConnectionString = GetRequiredConnectionString(configuration, "tcsa");
-        var dbContextOptions = new DbContextOptionsBuilder<PhonebookContext>()
-            .UseSqlServer(tcsaConnectionString)
-            .Options;
-
-        UserInterface UI = new(dbContextOptions);
-        Seeder seeder = new(dbContextOptions);
+        UserInterface UI = new(ProjectConfig.ContextOptions);
+        Seeder seeder = new(ProjectConfig.ContextOptions);
 
         await seeder.Seed(20);
         UI.MainMenu();

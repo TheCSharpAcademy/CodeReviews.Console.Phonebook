@@ -7,17 +7,15 @@ namespace Phonebook;
 
 internal class UserInterface
 {
-    private DbContextOptions<PhonebookContext> _dbOptions;
+    private readonly DbContextOptions<PhonebookContext> _contextOptions;
 
-    public UserInterface(DbContextOptions<PhonebookContext> dbOptions)
+    public UserInterface(DbContextOptions<PhonebookContext> contextOptions)
     {
-        _dbOptions = dbOptions;
+        _contextOptions = contextOptions;
     }
 
     public void MainMenu()
     {
-        using var context = new PhonebookContext(_dbOptions);
-
         while (true)
         {
             var selection = AnsiConsole.Prompt(
@@ -52,7 +50,7 @@ internal class UserInterface
 
     private void ViewAll()
     {
-
+        //using (var context = new PhonebookContext(_contextOptions))
     }
 
     private void AddItem()

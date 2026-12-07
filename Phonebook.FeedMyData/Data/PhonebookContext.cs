@@ -15,9 +15,5 @@ internal class PhonebookContext : DbContext
         modelBuilder.HasDefaultSchema("phonebook");
     }
 
-    // // Mandatory database setup 
-    // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    // {
-    //     optionsBuilder.UseSqlServer(_connectionString);
-    // }
+    // DbContextOptionsBuilder is in 'ProjectConfig.cs'
 }
