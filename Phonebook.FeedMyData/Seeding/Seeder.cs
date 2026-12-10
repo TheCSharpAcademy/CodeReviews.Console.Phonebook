@@ -24,14 +24,20 @@ internal class Seeder
         _dbOptions = dbOptions;
     }
 
-    public async Task Seed(int seedingSize = 20)
+    public void Seed(int seedingSize = 20)
     {
+        using (var db = new PhonebookContext(_dbOptions))
+        {
+            if (db.Contacts.Count() != 0)
+                return;
+        }
+
         Random rand = new();
         List<InternationalNames> names = GetInternationalNames();
         List<string> countryCode = GetCountryCode();
         List<string> domains = GetDomains();
 
-        using (var context = new PhonebookContext(_dbOptions))
+        using (var db = new PhonebookContext(_dbOptions))
         {
             for (int i = 0; i < seedingSize; i++)
             {
@@ -46,9 +52,9 @@ internal class Seeder
                 }
                 string email = GenerateEmail(surname, lastname, domains);
 
-                context.Add(new Contact(surname, lastname, phoneNumber, email));
+                db.Add(new Contact(surname, lastname, phoneNumber, email));
             }
-            await context.SaveChangesAsync();
+            db.SaveChanges();
         }
     }
 

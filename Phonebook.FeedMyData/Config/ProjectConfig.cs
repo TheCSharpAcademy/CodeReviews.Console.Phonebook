@@ -2,7 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.EntityFrameworkCore;
 using Phonebook.Data;
 
-namespace Phonebook;
+namespace Phonebook.Config;
 
 internal static class ProjectConfig
 {

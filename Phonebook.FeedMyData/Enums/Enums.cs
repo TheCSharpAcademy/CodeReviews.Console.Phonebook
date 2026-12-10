@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace CodingTracker;
+namespace Phonebook;
 
 internal class Enums
 {
@@ -9,16 +9,49 @@ internal class Enums
     [Display(Name = "View all your contacts")]
     viewItems,
 
-    [Display(Name = "[green]Add[/] a contact")]
+    [Display(Name = "[yellow]Search[/] a contact")]
+    searchItems,
+
+    [Display(Name = "[green]Add[/] contacts")]
     addItem,
 
-    [Display(Name = "[blue]Edit[/] a contact")]
+    [Display(Name = "[blue]Edit[/] contacts")]
     editItem,
 
-    [Display(Name = "[red]Delete[/] a contact")]
+    [Display(Name = "[red]Delete[/] contacts")]
     deleteItem,
 
     [Display(Name = "Exit")]
     exit,
+  }
+
+  internal enum SubMenuChoice
+  {
+    [Display(Name = "Use a search filter")]
+    searchFilter,
+
+    [Display(Name = "View all")]
+    viewAll,
+
+    [Display(Name = "Delete all")]
+    deleteAll,
+
+    [Display(Name = "Cancel")]
+    exit,
+  }
+
+  internal enum EditContact
+  {
+    [Display(Name = "Surname")]
+    surname,
+
+    [Display(Name = "Last name")]
+    lastname,
+
+    [Display(Name = "Email")]
+    email,
+
+    [Display(Name = "Phone number")]
+    phoneNumber,
   }
 }

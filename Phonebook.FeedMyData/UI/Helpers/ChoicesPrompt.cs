@@ -1,0 +1,73 @@
+using Spectre.Console;
+
+namespace Phonebook;
+
+internal class ChoicesPrompt
+{
+    internal static List<Contact> MultiSelect(List<Contact> contacts, string title, Color color)
+    {
+        AnsiConsole.WriteLine();
+
+        Contact empty = new();
+        empty.IdContact = -1;
+
+        var selection = AnsiConsole.Prompt(
+        new MultiSelectionPrompt<Contact>()
+        .Title($"[{color}]{title}[/]")
+        .HighlightStyle(color)
+        .InstructionsText($"[grey](Press <space> to toggle, <enter> to confirm, <escape> to cancel)[/]")
+        .UseConverter(entry => Format.ContactTruncated(entry))
+        .PageSize(20)
+        .AddChoices(contacts)
+        .AddCancelResult(empty));
+
+        return selection;
+    }
+
+    internal static List<Enums.EditContact> MultiSelect(string title, Color color)
+    {
+        AnsiConsole.WriteLine();
+
+        var selection = AnsiConsole.Prompt(
+        new MultiSelectionPrompt<Enums.EditContact>()
+        .Title($"[{color}]{title}[/]")
+        .HighlightStyle(color)
+        .InstructionsText($"[grey](Press <space> to toggle, <enter> to confirm, <escape> to cancel)[/]")
+        .UseConverter(entry => entry.GetDisplayName())
+        .PageSize(10)
+        .AddChoices(Enum.GetValues<Enums.EditContact>()));
+
+        return selection;
+    }
+
+    internal static Enums.SubMenuChoice SingleSelect(string title, Color color)
+    {
+        var selection = AnsiConsole.Prompt(
+        new SelectionPrompt<Enums.SubMenuChoice>()
+        .PageSize(20)
+        .HighlightStyle(color)
+        .UseConverter(entry => entry.GetDisplayName())
+        .AddChoices(Enum.GetValues<Enums.SubMenuChoice>()));
+
+        return selection;
+    }
+
+    internal static Contact SingleSelect(List<Contact> contacts, string title, Color color)
+    {
+        AnsiConsole.WriteLine();
+
+        Contact empty = new();
+        empty.IdContact = -1;
+
+        var selection = AnsiConsole.Prompt(
+        new SelectionPrompt<Contact>()
+        .PageSize(20)
+        .Title($"[{color}]{title}[/]")
+        .HighlightStyle(color)
+        .UseConverter(entry => Format.ContactTruncated(entry))
+        .AddChoices(contacts)
+        .AddCancelResult(empty));
+
+        return selection;
+    }
+}
