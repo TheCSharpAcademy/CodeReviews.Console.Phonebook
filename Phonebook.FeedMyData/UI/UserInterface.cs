@@ -4,6 +4,7 @@ using Phonebook.Data;
 using Phonebook.UI;
 using Phonebook.Services;
 using Phonebook.Extensions;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace Phonebook;
 
@@ -16,29 +17,30 @@ internal partial class UserInterface
         _contextOptions = contextOptions;
     }
 
-    public void CallMenu()
+    public void MainMenuSelector()
     {
-        try
         {
-            MainMenu();
-        }
-        catch (Microsoft.EntityFrameworkCore.DbUpdateException ex)
-        {
-            //DoSomething
+
         }
     }
 
-    private void MainMenu()
+    public void MainMenu()
     {
         while (true)
         {
             Displayer.CleanUI();
 
+            using var db = new PhonebookContext(_contextOptions);
+            Enums.MenuChoice[] choices;
+            choices = QueryContacts(db).Count == 0
+                ? choices = [Enums.MenuChoice.addItem, Enums.MenuChoice.exit]
+                : choices = Enum.GetValues<Enums.MenuChoice>();
+
             var selection = AnsiConsole.Prompt(
                 new SelectionPrompt<Enums.MenuChoice>()
                 .Title("What do you want to do?")
                 .UseConverter(choice => choice.GetDisplayName())
-                .AddChoices(Enum.GetValues<Enums.MenuChoice>()));
+                .AddChoices(choices));
 
             switch (selection)
             {
@@ -71,7 +73,7 @@ internal partial class UserInterface
     private void ViewAll()
     {
         using var db = new PhonebookContext(_contextOptions);
-        List<Contact> contacts = db.Contacts.OrderBy(c => c.Lastname).ToList();
+        List<Contact> contacts = QueryContacts(db).OrderBy(c => c.Lastname).ToList();
         Displayer.PrintTable(contacts, "Contacts", Color.Yellow);
 
         Displayer.GoBackPressKey();
@@ -83,7 +85,7 @@ internal partial class UserInterface
         AnsiConsole.MarkupLine($"[{color}]... Search ...[/]\n");
 
         using var db = new PhonebookContext(_contextOptions);
-        List<Contact> searchResult = SearchContacts(db);
+        List<Contact> searchResult = QueryContacts(db);
         if (searchResult.Count() == 0)
             return;
 
@@ -111,7 +113,7 @@ internal partial class UserInterface
             {
                 using var db = new PhonebookContext(_contextOptions);
                 db.Add(newContact);
-                db.SaveChanges();
+                SaveChanges(db);
                 AnsiConsole.MarkupLine($"[{color}]The contact has been added.[/]");
             }
             AnsiConsole.WriteLine();
@@ -153,7 +155,7 @@ internal partial class UserInterface
 
                 case Enums.SubMenuChoice.viewAll:
 
-                    { contacts = db.Contacts.OrderBy(c => c.Lastname).ToList(); }
+                    contacts = QueryContacts(db).OrderBy(c => c.Lastname).ToList();
 
                     selection = ChoicesPrompt.SingleSelect(contacts, $"Select the contact to [{color}]edit[/]:", color);
                     if (selection.IdContact == -1)
@@ -199,7 +201,7 @@ internal partial class UserInterface
             selection.Email = edited.Email;
             selection.PhoneNumber = edited.PhoneNumber;
 
-            db.SaveChanges();
+            SaveChanges(db);
             AnsiConsole.MarkupLine($"The contact has been [green]sucessfully[/] [{color}]edited.[/]");
         }
         else
@@ -237,7 +239,7 @@ internal partial class UserInterface
                     break;
 
                 case Enums.SubMenuChoice.viewAll:
-                    contacts = db.Contacts.OrderBy(c => c.Lastname).ToList();
+                    contacts = QueryContacts(db).OrderBy(c => c.Lastname).ToList();
 
                     selection = ChoicesPrompt.MultiSelect(contacts, $"Select the contacts to [{color}]delete[/]:", color);
                     if (selection.Any(c => c.IdContact == -1))
@@ -252,10 +254,17 @@ internal partial class UserInterface
                     if (AnsiConsole.Confirm($"Do you want to [{color}]delete all[/] you contacts?"))
                         if (AnsiConsole.Confirm($"This action [{color}]cannot be cancelled[/]. Confirm?"))
                         {
-                            contacts = db.Contacts.OrderByDescending(c => c.IdContact).ToList();
-                            foreach (Contact c in contacts)
-                                db.Remove(c);
-                            db.SaveChanges();
+                            try
+                            {
+                                db.Contacts.Where(c => c.IdContact != -1).ExecuteDelete();
+                            }
+                            catch (DbUpdateException)
+                            {
+                                if (!RetryDBUpdateError("We could not save the changes. The database is unreachable."))
+                                    throw;
+                            }
+
+
                             AnsiConsole.MarkupLine($"[green]The contacts have been deleted.[/]");
 
                             Displayer.GoBackPressKey();
@@ -266,7 +275,7 @@ internal partial class UserInterface
                 case Enums.SubMenuChoice.exit:
                     return;
             }
-            if (db.Contacts.Count() == 0)
+            if (QueryContacts(db).Count() == 0)
                 break;
         }
     }
@@ -279,14 +288,14 @@ internal partial class UserInterface
         {
             foreach (Contact c in selection)
                 db.Remove(c);
-            db.SaveChanges();
+            SaveChanges(db);
             AnsiConsole.MarkupLine($"The contacts have been [green]sucessfully[/] [{color}]deleted.[/]");
         }
     }
 
     private List<Contact> SearchContacts(PhonebookContext db)
     {
-        var contacts = db.Contacts.ToList();
+        var contacts = QueryContacts(db).ToList();
 
         string keyword = AnsiConsole.Ask<string>("Enter a search term:");
         List<Contact> searchResult = ContactSearch.Keyword(contacts, keyword);

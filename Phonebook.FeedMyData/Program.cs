@@ -10,16 +10,20 @@ public class Program
     {
         using var context = new PhonebookContext(ProjectConfig.ContextOptions);
 
-        try
+        while (true)
         {
-            context.Database.Migrate();
-            UserInterface ui = new(ProjectConfig.ContextOptions);
-            ui.CallMenu();
-        }
-        catch (Microsoft.Data.SqlClient.SqlException)
-        {
-            UserInterface.ShowFatalError(
-                "The database is unavailable. Check the connection and try again.");
+            try
+            {
+                context.Database.Migrate();
+                UserInterface ui = new(ProjectConfig.ContextOptions);
+                ui.MainMenu();
+            }
+            catch (Microsoft.Data.SqlClient.SqlException)
+            {
+                if (!UserInterface.RetryFatalError(
+                    "The database is unavailable. Check the connection and try again (5 times max)."))
+                    break;
+            }
         }
     }
 }

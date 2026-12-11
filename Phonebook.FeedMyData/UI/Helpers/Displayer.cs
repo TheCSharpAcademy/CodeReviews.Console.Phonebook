@@ -1,3 +1,4 @@
+using Phonebook.DTO;
 using Spectre.Console;
 
 namespace Phonebook;
@@ -45,27 +46,11 @@ internal class Displayer
         AnsiConsole.Write(table);
     }
 
-    internal static void GoBackPressKey()
+    internal static void GoBackPressKey(string message = "Press any key to go back.")
     {
-        AnsiConsole.MarkupLine("[grey]Press any key to go back.[/]");
+        AnsiConsole.MarkupLine($"[grey]{message}[/]");
         Console.ReadKey();
     }
-    // internal static void PrintTitleAndInstructions()
-    // {
-    //     Console.Clear();
-    //     Panel panel = new Panel("[blue]Drinks Menu[/]")
-    //                 .BorderColor(Color.Blue);
-    //     AnsiConsole.Write(panel);
-    //     AnsiConsole.WriteLine();
-    //     AnsiConsole.MarkupLine("[grey]Press [Grey66]'escape'[/] to go back any time.[/]");
-    //     AnsiConsole.MarkupLine("[grey]Pressing 'escape' on the main menu will quit.[/]");
-    //     AnsiConsole.WriteLine();
-    // }
-
-    // internal static void CleanConsole()
-    // {
-    //     Console.Clear();
-    // }
 
     internal static void PrintTitle()
     {

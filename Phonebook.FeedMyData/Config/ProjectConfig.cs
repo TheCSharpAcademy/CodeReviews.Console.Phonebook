@@ -18,6 +18,11 @@ internal static class ProjectConfig
 
     public static readonly DbContextOptions<PhonebookContext> ContextOptions =
         new DbContextOptionsBuilder<PhonebookContext>()
-                .UseSqlServer(ConnectionString)
+                .UseSqlServer(
+                    ConnectionString,
+                    sqlOptions => sqlOptions.EnableRetryOnFailure(
+                        maxRetryCount: 5,
+                        maxRetryDelay: TimeSpan.FromSeconds(10),
+                        errorNumbersToAdd: null))
                 .Options;
 }
