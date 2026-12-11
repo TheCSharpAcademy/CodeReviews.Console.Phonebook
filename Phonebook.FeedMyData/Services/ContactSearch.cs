@@ -1,6 +1,6 @@
-namespace Phonebook;
+namespace Phonebook.Services;
 
-internal static class Search
+internal static class ContactSearch
 {
     public static List<Contact> Keyword(List<Contact> contacts, string input)
     {

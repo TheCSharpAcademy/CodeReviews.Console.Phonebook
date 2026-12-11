@@ -54,4 +54,13 @@ internal class Enums
     [Display(Name = "Phone number")]
     phoneNumber,
   }
+
+  internal enum Validation
+  {
+    IsValid,
+    InvalidEmail,
+    InvalidPhoneMissingPrefix,
+    InvalidPhoneFormat,
+    InvalidPhoneRegion
+  }
 }

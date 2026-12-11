@@ -1,10 +1,13 @@
 using Microsoft.EntityFrameworkCore;
-using Phonebook.Data;
 using Spectre.Console;
+using Phonebook.Data;
+using Phonebook.UI;
+using Phonebook.Services;
+using Phonebook.Extensions;
 
 namespace Phonebook;
 
-internal class UserInterface
+internal partial class UserInterface
 {
     private readonly DbContextOptions<PhonebookContext> _contextOptions;
 
@@ -44,7 +47,7 @@ internal class UserInterface
                     break;
 
                 case Enums.MenuChoice.searchItems:
-                    SearchContact();
+                    MenuSearch();
                     break;
 
                 case Enums.MenuChoice.addItem:
@@ -74,25 +77,17 @@ internal class UserInterface
         Displayer.GoBackPressKey();
     }
 
-    private void SearchContact()
+    private void MenuSearch()
     {
         Color color = Color.Yellow;
         AnsiConsole.MarkupLine($"[{color}]... Search ...[/]\n");
+
         using var db = new PhonebookContext(_contextOptions);
-        List<Contact> searchResult = SearchIn(db.Contacts.ToList());
-
+        List<Contact> searchResult = SearchContacts(db);
         if (searchResult.Count() == 0)
-        {
-            AnsiConsole.MarkupLine("No results found.");
-            Displayer.GoBackPressKey();
-            return;
-        }
-
-        Contact selection = ChoicesPrompt.SingleSelect(searchResult, "Result", color);
-        if (selection.IdContact == -1)
             return;
 
-        Displayer.PrintTable(selection, "Your selection", color);
+        Displayer.PrintTable(searchResult, "Result", color);
         Displayer.GoBackPressKey();
     }
 
@@ -104,10 +99,10 @@ internal class UserInterface
         {
             AnsiConsole.MarkupLine($"[{color}][bold]+ New Contact +[/][/]\n");
 
-            string surname = GetSurname();
-            string lastname = GetLastName();
-            string email = GetEmail();
-            string phoneNumber = GetPhoneNumber();
+            string surname = UserInput.GetSurname();
+            string lastname = UserInput.GetLastName();
+            string email = UserInput.GetEmail();
+            string phoneNumber = UserInput.GetPhoneNumber();
             Contact newContact = new(surname, lastname, phoneNumber, email);
 
             Displayer.PrintTable(newContact, "New Contact", color);
@@ -145,60 +140,74 @@ internal class UserInterface
             switch (menuSelection)
             {
                 case Enums.SubMenuChoice.searchFilter:
-                    var searchResult = SearchIn(db.Contacts.ToList());
+                    List<Contact> searchResult = SearchContacts(db);
                     if (searchResult.Count() == 0)
-                    {
-                        AnsiConsole.MarkupLine("No results found.");
-                        Displayer.GoBackPressKey();
                         break;
-                    }
 
                     selection = ChoicesPrompt.SingleSelect(searchResult, $"Results", color);
                     if (selection.IdContact == -1)
                         break;
 
-                    List<Enums.EditContact> toEdit = ChoicesPrompt.MultiSelect("Choose what to edit", color);
-
-                    if (toEdit.Contains(Enums.EditContact.surname))
-                        selection.Surname = GetSurname();
-                    else if (toEdit.Contains(Enums.EditContact.lastname))
-                        selection.Lastname = GetLastName();
-                    else if (toEdit.Contains(Enums.EditContact.email))
-                        selection.Email = GetEmail();
-                    else if (toEdit.Contains(Enums.EditContact.phoneNumber))
-                        selection.PhoneNumber = GetPhoneNumber();
-
-                    Displayer.PrintTable(selection, "Edited Contact", color);
-
-                    // Continue Here
-
-                    if (AnsiConsole.Confirm($"[{color}]Confirm the changes?[/]"))
-                    {
-                        db.SaveChanges();
-                        AnsiConsole.MarkupLine($"The contact has been [green]sucessfully[/] [{color}]edited.[/]");
-                    }
-                    else
-                    {
-                        AnsiConsole.MarkupLine($"The changes are being discarded.");
-                    }
+                    EditContactFlow(selection, color);
                     break;
 
                 case Enums.SubMenuChoice.viewAll:
-                    contacts = db.Contacts.OrderBy(c => c.Lastname).ToList();
+
+                    { contacts = db.Contacts.OrderBy(c => c.Lastname).ToList(); }
 
                     selection = ChoicesPrompt.SingleSelect(contacts, $"Select the contact to [{color}]edit[/]:", color);
                     if (selection.IdContact == -1)
                         break;
 
-                    // EditConfirmationFlow(selection, color);
+                    EditContactFlow(selection, color);
                     break;
 
                 case Enums.SubMenuChoice.exit:
                     return;
             }
-            if (db.Contacts.Count() == 0)
-                break;
         }
+    }
+
+    private void EditContactFlow(Contact selection, Color color)
+    {
+        using var db = new PhonebookContext(_contextOptions);
+
+        Displayer.PrintTable(selection, "Selected Contact", Color.White);
+
+        Contact edited = new Contact
+        {
+            Surname = selection.Surname,
+            Lastname = selection.Lastname,
+            Email = selection.Email,
+            PhoneNumber = selection.PhoneNumber
+        };
+        List<Enums.EditContact> toEdit = ChoicesPrompt.MultiSelect("Choose what to edit", color);
+
+        if (toEdit.Contains(Enums.EditContact.surname))
+            edited.Surname = UserInput.GetSurname();
+        if (toEdit.Contains(Enums.EditContact.lastname))
+            edited.Lastname = UserInput.GetLastName();
+        if (toEdit.Contains(Enums.EditContact.email))
+            edited.Email = UserInput.GetEmail();
+        if (toEdit.Contains(Enums.EditContact.phoneNumber))
+            edited.PhoneNumber = UserInput.GetPhoneNumber();
+
+        Displayer.PrintTable(edited, "Edited Contact", color);
+
+        if (AnsiConsole.Confirm($"[{color}]Confirm the changes?[/]"))
+        {
+            selection.Surname = edited.Surname;
+            selection.Lastname = edited.Lastname;
+            selection.Email = edited.Email;
+            selection.PhoneNumber = edited.PhoneNumber;
+
+            db.SaveChanges();
+            AnsiConsole.MarkupLine($"The contact has been [green]sucessfully[/] [{color}]edited.[/]");
+        }
+        else
+            AnsiConsole.MarkupLine($"The changes have been discarded.");
+
+        Displayer.GoBackPressKey();
     }
 
     private void DeleteItem()
@@ -218,13 +227,9 @@ internal class UserInterface
             switch (menuSelection)
             {
                 case Enums.SubMenuChoice.searchFilter:
-                    var searchResult = SearchIn(db.Contacts.ToList());
+                    List<Contact> searchResult = SearchContacts(db);
                     if (searchResult.Count() == 0)
-                    {
-                        AnsiConsole.MarkupLine("No results found.");
-                        Displayer.GoBackPressKey();
                         break;
-                    }
 
                     selection = ChoicesPrompt.MultiSelect(searchResult, $"Results", color);
                     if (selection.Any(c => c.IdContact == -1))
@@ -283,39 +288,19 @@ internal class UserInterface
         }
     }
 
-    private List<Contact> SearchIn(List<Contact> contacts)
+    private List<Contact> SearchContacts(PhonebookContext db)
     {
+        var contacts = db.Contacts.ToList();
+
         string keyword = AnsiConsole.Ask<string>("Enter a search term:");
-        return Search.Keyword(contacts, keyword);
-    }
+        List<Contact> searchResult = ContactSearch.Keyword(contacts, keyword);
 
-    private string GetSurname()
-    {
-        return AnsiConsole.Ask<string>("Enter a surname:").CleanCapitalization();
-    }
-
-    private string GetLastName()
-    {
-        return AnsiConsole.Ask<string>("Enter a last name:").CleanCapitalization();
-    }
-    private string GetEmail()
-    {
-        string email = AnsiConsole.Ask<string>("Enter an email:");
-        while (!Validate.Email(email))
+        if (searchResult.Count() == 0)
         {
-            AnsiConsole.MarkupLine("[red]Email is invalid. Email should have the following structure: 'example@domain.com'[/]");
-            email = AnsiConsole.Ask<string>("Enter an email:");
+            AnsiConsole.MarkupLine("No results found.");
+            Displayer.GoBackPressKey();
         }
-        return email.CleanUp();
-    }
 
-    private string GetPhoneNumber()
-    {
-        string phoneNumber = AnsiConsole.Ask<string>("Enter a phone number :");
-        while (!Validate.Phone(phoneNumber))
-        {
-            phoneNumber = AnsiConsole.Ask<string>("Enter a phone number:");
-        }
-        return Format.Phone(phoneNumber);
+        return searchResult;
     }
 }

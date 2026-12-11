@@ -1,4 +1,6 @@
 using Spectre.Console;
+using Phonebook.Services;
+using Phonebook.Extensions;
 
 namespace Phonebook;
 
@@ -16,7 +18,7 @@ internal class ChoicesPrompt
         .Title($"[{color}]{title}[/]")
         .HighlightStyle(color)
         .InstructionsText($"[grey](Press <space> to toggle, <enter> to confirm, <escape> to cancel)[/]")
-        .UseConverter(entry => Format.ContactTruncated(entry))
+        .UseConverter(entry => ContactFormatter.Truncated(entry))
         .PageSize(20)
         .AddChoices(contacts)
         .AddCancelResult(empty));
@@ -64,7 +66,7 @@ internal class ChoicesPrompt
         .PageSize(20)
         .Title($"[{color}]{title}[/]")
         .HighlightStyle(color)
-        .UseConverter(entry => Format.ContactTruncated(entry))
+        .UseConverter(entry => ContactFormatter.Truncated(entry))
         .AddChoices(contacts)
         .AddCancelResult(empty));
 

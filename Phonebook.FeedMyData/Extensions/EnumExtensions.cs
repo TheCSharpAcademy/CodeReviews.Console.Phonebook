@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.ComponentModel.DataAnnotations;
 
-namespace Phonebook;
+namespace Phonebook.Extensions;
 
 public static class EnumExtensions
 {
