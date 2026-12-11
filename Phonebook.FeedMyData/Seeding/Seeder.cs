@@ -1,64 +1,48 @@
-using Microsoft.EntityFrameworkCore;
-using Phonebook.Data;
+using Phonebook.DTO;
 
-namespace Phonebook;
+namespace Phonebook.Seeding;
 
-internal class Seeder
+internal static class Seeder
 {
-    private string csvPathNames = Path.Combine(
+    private static string csvPathNames = Path.Combine(
                                     AppContext.BaseDirectory,
                                     @"Seeding\Source\InternationalNames.csv");
-    private string csvPathCountryCodes = Path.Combine(
+    private static string csvPathCountryCodes = Path.Combine(
                                 AppContext.BaseDirectory,
                                 @"Seeding\Source\CountryCode.csv");
-    private string csvPathDomains = Path.Combine(
+    private static string csvPathDomains = Path.Combine(
                             AppContext.BaseDirectory,
                             @"Seeding\Source\CommonDomains.csv");
 
     private record InternationalNames(string SurName, string LastName);
 
-    DbContextOptions<PhonebookContext> _dbOptions;
-
-    public Seeder(DbContextOptions<PhonebookContext> dbOptions)
+    public static List<ContactDTO> Seed(int seedingSize = 20)
     {
-        _dbOptions = dbOptions;
-    }
-
-    public void Seed(int seedingSize = 20)
-    {
-        using (var db = new PhonebookContext(_dbOptions))
-        {
-            if (db.Contacts.Count() != 0)
-                return;
-        }
-
         Random rand = new();
         List<InternationalNames> names = GetInternationalNames();
         List<string> countryCode = GetCountryCode();
         List<string> domains = GetDomains();
+        List<ContactDTO> contactsDTO = new();
 
-        using (var db = new PhonebookContext(_dbOptions))
+        for (int i = 0; i < seedingSize; i++)
         {
-            for (int i = 0; i < seedingSize; i++)
+            string surname = names[rand.Next(1, names.Count - 1)].SurName;
+            string lastname = names[rand.Next(1, names.Count - 1)].LastName;
+            string phoneNumber = countryCode[rand.Next(1, countryCode.Count - 1)] + " ";
+            for (int j = 1; j <= 11; j++)
             {
-                string surname = names[rand.Next(1, names.Count - 1)].SurName;
-                string lastname = names[rand.Next(1, names.Count - 1)].LastName;
-                string phoneNumber = countryCode[rand.Next(1, countryCode.Count - 1)] + " ";
-                for (int j = 1; j <= 11; j++)
-                {
-                    phoneNumber = phoneNumber + rand.Next(0, 10);
-                    if (j % 3 == 0 && j != 10)
-                        phoneNumber = phoneNumber + " ";
-                }
-                string email = GenerateEmail(surname, lastname, domains);
-
-                db.Add(new Contact(surname, lastname, phoneNumber, email));
+                phoneNumber = phoneNumber + rand.Next(0, 10);
+                if (j % 3 == 0 && j != 10)
+                    phoneNumber = phoneNumber + " ";
             }
-            db.SaveChanges();
+            string email = GenerateEmail(surname, lastname, domains);
+
+            contactsDTO.Add(new ContactDTO(surname, lastname, phoneNumber, email));
         }
+        return contactsDTO;
     }
 
-    private string GenerateEmail(string surname, string lastname, List<string> domains)
+    private static string GenerateEmail(string surname, string lastname, List<string> domains)
     {
         Random diceRoll = new();
         bool surnameFirst;
@@ -103,7 +87,7 @@ internal class Seeder
             return $"{lastname}{separator}{surname}{number}@{domain}".ToLower().Trim();
     }
 
-    private List<InternationalNames> GetInternationalNames()
+    private static List<InternationalNames> GetInternationalNames()
     {
         return File.ReadLines(csvPathNames)
             .Select(Line =>
@@ -114,7 +98,7 @@ internal class Seeder
             .ToList();
     }
 
-    private List<string> GetCountryCode()
+    private static List<string> GetCountryCode()
     {
         return File.ReadLines(csvPathCountryCodes)
             .Select(Line =>
@@ -125,7 +109,7 @@ internal class Seeder
             .ToList();
     }
 
-    private List<string> GetDomains()
+    private static List<string> GetDomains()
     {
         return File.ReadLines(csvPathDomains)
             .Select(Line =>

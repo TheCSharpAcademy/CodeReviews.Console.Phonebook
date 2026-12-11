@@ -1,4 +1,6 @@
 ﻿using Phonebook.Config;
+using Phonebook.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Phonebook;
 
@@ -6,10 +8,10 @@ public class Program
 {
     static void Main(string[] args)
     {
-        UserInterface UI = new(ProjectConfig.ContextOptions);
-        Seeder seeder = new(ProjectConfig.ContextOptions);
+        using var context = new PhonebookContext(ProjectConfig.ContextOptions);
+        context.Database.Migrate();
 
-        seeder.Seed(20);
+        UserInterface UI = new(ProjectConfig.ContextOptions);
         UI.CallMenu();
     }
 }

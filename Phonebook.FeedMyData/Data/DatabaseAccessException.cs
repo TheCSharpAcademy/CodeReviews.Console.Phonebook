@@ -2,7 +2,6 @@ namespace Phonebook.Data;
 
 public class DatabaseAccessException : Exception
 {
-
     string message;
 
     // Default constructor

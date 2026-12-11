@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Phonebook.Extensions;
 
 namespace Phonebook.Data;
 
@@ -9,10 +10,11 @@ internal class PhonebookContext : DbContext
     public PhonebookContext(DbContextOptions<PhonebookContext> options)
         : base(options) { }
 
-    // Create content in a custom schema
+    // Create content in a custom schema & Seed
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema("phonebook");
+        modelBuilder.Seed();
     }
 
     // DbContextOptionsBuilder is in 'ProjectConfig.cs'

@@ -15,7 +15,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261207205821_CreatePhonebookTables";
+    public override string LastMigrationId => "20261211151005_SeedContacts";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -50,6 +50,168 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                 b.HasKey("IdContact");
 
                 b.ToTable("Contacts", "phonebook");
+
+                b.HasData(
+                    new
+                    {
+                        IdContact = 1,
+                        Email = "min-ji52@icloud.com",
+                        Lastname = "Kim",
+                        PhoneNumber = "+1-876 578 172 523 20",
+                        Surname = "Min-ji"
+                    },
+                    new
+                    {
+                        IdContact = 2,
+                        Email = "elena-ferreira@tiscali.it",
+                        Lastname = "Ferreira",
+                        PhoneNumber = "+98 773 262 542 70",
+                        Surname = "Elena"
+                    },
+                    new
+                    {
+                        IdContact = 3,
+                        Email = "arjun.no@outlook.com",
+                        Lastname = "Nowak",
+                        PhoneNumber = "+82 381 866 440 57",
+                        Surname = "Arjun"
+                    },
+                    new
+                    {
+                        IdContact = 4,
+                        Email = "gab.garcia@hotmail.com",
+                        Lastname = "Garcia",
+                        PhoneNumber = "+385 773 774 366 20",
+                        Surname = "Gabriel"
+                    },
+                    new
+                    {
+                        IdContact = 5,
+                        Email = "min-ji.taylor@att.net",
+                        Lastname = "Taylor",
+                        PhoneNumber = "+44 470 952 321 24",
+                        Surname = "Min-ji"
+                    },
+                    new
+                    {
+                        IdContact = 6,
+                        Email = "i_co@optusnet.com.au",
+                        Lastname = "Costa",
+                        PhoneNumber = "+39 832 696 928 74",
+                        Surname = "Ingrid"
+                    },
+                    new
+                    {
+                        IdContact = 7,
+                        Email = "emr_tran@aol.com",
+                        Lastname = "Tran",
+                        PhoneNumber = "+216 064 867 746 87",
+                        Surname = "Emre"
+                    },
+                    new
+                    {
+                        IdContact = 8,
+                        Email = "isabella.kh@orange.fr",
+                        Lastname = "Khumalo",
+                        PhoneNumber = "+92 873 530 537 00",
+                        Surname = "Isabella"
+                    },
+                    new
+                    {
+                        IdContact = 9,
+                        Email = "ler.hassan@hotmail.es",
+                        Lastname = "Hassan",
+                        PhoneNumber = "+84 785 616 882 88",
+                        Surname = "Lerato"
+                    },
+                    new
+                    {
+                        IdContact = 10,
+                        Email = "james@126.com",
+                        Lastname = "Patel",
+                        PhoneNumber = "+41 886 621 441 07",
+                        Surname = "James"
+                    },
+                    new
+                    {
+                        IdContact = 11,
+                        Email = "marek_khumalo95@mail.com",
+                        Lastname = "Khumalo",
+                        PhoneNumber = "+213 125 611 450 68",
+                        Surname = "Marek"
+                    },
+                    new
+                    {
+                        IdContact = 12,
+                        Email = "ibrahim.adebayo63@bellsouth.net",
+                        Lastname = "Adebayo",
+                        PhoneNumber = "+46 705 200 230 36",
+                        Surname = "Ibrahim"
+                    },
+                    new
+                    {
+                        IdContact = 13,
+                        Email = "priya.petrenko33@protonmail.ch",
+                        Lastname = "Petrenko",
+                        PhoneNumber = "+98 905 728 882 91",
+                        Surname = "Priya"
+                    },
+                    new
+                    {
+                        IdContact = 14,
+                        Email = "johansson_fatima57@free.fr",
+                        Lastname = "Johansson",
+                        PhoneNumber = "+41 932 542 593 32",
+                        Surname = "Fatima"
+                    },
+                    new
+                    {
+                        IdContact = 15,
+                        Email = "olivia-mensah@xtra.co.nz",
+                        Lastname = "Mensah",
+                        PhoneNumber = "+256 834 693 102 01",
+                        Surname = "Olivia"
+                    },
+                    new
+                    {
+                        IdContact = 16,
+                        Email = "petrova.aino@outlook.de",
+                        Lastname = "Petrova",
+                        PhoneNumber = "+82 985 948 520 72",
+                        Surname = "Aino"
+                    },
+                    new
+                    {
+                        IdContact = 17,
+                        Email = "elena@hotmail.com",
+                        Lastname = "Fernandez",
+                        PhoneNumber = "+994 480 307 981 64",
+                        Surname = "Elena"
+                    },
+                    new
+                    {
+                        IdContact = 18,
+                        Email = "v_min-ji@charter.net",
+                        Lastname = "Virtanen",
+                        PhoneNumber = "+372 058 208 886 22",
+                        Surname = "Min-ji"
+                    },
+                    new
+                    {
+                        IdContact = 19,
+                        Email = "muller.freja@cox.net",
+                        Lastname = "Muller",
+                        PhoneNumber = "+977 314 611 116 42",
+                        Surname = "Freja"
+                    },
+                    new
+                    {
+                        IdContact = 20,
+                        Email = "aydın.noah@yahoo.com",
+                        Lastname = "Aydın",
+                        PhoneNumber = "+91 028 823 166 41",
+                        Surname = "Noah"
+                    });
             });
 #pragma warning restore 612, 618
     }
