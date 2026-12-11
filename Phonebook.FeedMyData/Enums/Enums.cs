@@ -55,12 +55,11 @@ internal class Enums
     phoneNumber,
   }
 
-  internal enum Validation
+  internal enum PhoneValidation
   {
-    IsValid,
-    InvalidEmail,
-    InvalidPhoneMissingPrefix,
-    InvalidPhoneFormat,
-    InvalidPhoneRegion
+    Valid,
+    MissingPrefix,
+    InvalidFormat,
+    InvalidRegion
   }
 }

@@ -148,7 +148,7 @@ internal partial class UserInterface
                     if (selection.IdContact == -1)
                         break;
 
-                    EditContactFlow(selection, color);
+                    EditContactFlow(selection, color, db);
                     break;
 
                 case Enums.SubMenuChoice.viewAll:
@@ -159,7 +159,7 @@ internal partial class UserInterface
                     if (selection.IdContact == -1)
                         break;
 
-                    EditContactFlow(selection, color);
+                    EditContactFlow(selection, color, db);
                     break;
 
                 case Enums.SubMenuChoice.exit:
@@ -168,10 +168,8 @@ internal partial class UserInterface
         }
     }
 
-    private void EditContactFlow(Contact selection, Color color)
+    private void EditContactFlow(Contact selection, Color color, PhonebookContext db)
     {
-        using var db = new PhonebookContext(_contextOptions);
-
         Displayer.PrintTable(selection, "Selected Contact", Color.White);
 
         Contact edited = new Contact
@@ -235,7 +233,7 @@ internal partial class UserInterface
                     if (selection.Any(c => c.IdContact == -1))
                         break;
 
-                    DeletionConfirmationFlow(selection, color);
+                    DeletionConfirmationFlow(selection, color, db);
                     break;
 
                 case Enums.SubMenuChoice.viewAll:
@@ -245,7 +243,7 @@ internal partial class UserInterface
                     if (selection.Any(c => c.IdContact == -1))
                         break;
 
-                    DeletionConfirmationFlow(selection, color);
+                    DeletionConfirmationFlow(selection, color, db);
                     break;
 
                 case Enums.SubMenuChoice.deleteAll:
@@ -273,10 +271,8 @@ internal partial class UserInterface
         }
     }
 
-    private void DeletionConfirmationFlow(List<Contact> selection, Color color)
+    private void DeletionConfirmationFlow(List<Contact> selection, Color color, PhonebookContext db)
     {
-        using var db = new PhonebookContext(_contextOptions);
-
         Displayer.PrintTable(selection, "Contacts to Delete", color);
 
         if (AnsiConsole.Confirm($"Are you sure you want to [{color}]delete[/] the selection?"))

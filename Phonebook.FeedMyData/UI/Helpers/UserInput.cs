@@ -18,7 +18,7 @@ internal static class UserInput
 
     internal static string GetEmail()
     {
-        string email = AnsiConsole.Ask<string>("Enter an email:");
+        string email = AnsiConsole.Ask<string>("Enter an email [grey](example@domain.com)[/]:");
         while (!ContactValidator.Email(email))
         {
             AnsiConsole.MarkupLine("[red]Email is invalid. Email should have the following structure: 'example@domain.com'[/]");
@@ -29,7 +29,7 @@ internal static class UserInput
 
     internal static string GetPhoneNumber()
     {
-        string phoneNumber = AnsiConsole.Ask<string>("Enter a phone number :");
+        string phoneNumber = AnsiConsole.Ask<string>("Enter a phone number [grey](starting with '+')[/]:");
 
         Enums.PhoneValidation validation = ContactValidator.Phone(phoneNumber);
 
