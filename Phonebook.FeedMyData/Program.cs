@@ -9,9 +9,17 @@ public class Program
     static void Main(string[] args)
     {
         using var context = new PhonebookContext(ProjectConfig.ContextOptions);
-        context.Database.Migrate();
 
-        UserInterface UI = new(ProjectConfig.ContextOptions);
-        UI.CallMenu();
+        try
+        {
+            context.Database.Migrate();
+            UserInterface ui = new(ProjectConfig.ContextOptions);
+            ui.CallMenu();
+        }
+        catch (Microsoft.Data.SqlClient.SqlException)
+        {
+            UserInterface.ShowFatalError(
+                "The database is unavailable. Check the connection and try again.");
+        }
     }
 }

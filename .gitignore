@@ -480,6 +480,9 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 Phonebook.MartinL-no/Phonebook.MartinL-no/AppSettingsSecrets.config
+
+# legacy code to keep
+_legacy
 =======
 ﻿################################################################################
 # This .gitignore file was automatically created by Microsoft(R) Visual Studio.
