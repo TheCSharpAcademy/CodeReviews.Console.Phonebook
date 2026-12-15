@@ -7,7 +7,7 @@ internal static class Validation
 {
     public static bool IsNameValid(string input)
     {
-        return !string.IsNullOrWhiteSpace(input) && input.Trim().All(c => char.IsLetter(c));
+        return !string.IsNullOrWhiteSpace(input) && input.Trim().All(c => char.IsLetter(c) || c == ' ');
     }
 
     public static bool IsEmailValid(string input)

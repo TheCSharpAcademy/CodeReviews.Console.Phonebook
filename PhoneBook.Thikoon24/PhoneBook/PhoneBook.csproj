@@ -15,6 +15,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="libphonenumber-csharp" Version="9.0.45" />
+		<PackageReference Include="MailKit" Version="5.1.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

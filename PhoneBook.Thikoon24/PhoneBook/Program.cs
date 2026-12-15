@@ -22,6 +22,7 @@ await context.Database.MigrateAsync();
 
 var repository = new PhoneBookRepository(options);
 var service = new PhoneBookService(repository);
-var menuHandler = new MenuHandler(service);
+var emailSender = new EmailSender(configuration);
+var menuHandler = new MenuHandler(service, emailSender);
 
 await menuHandler.RunAsync();
