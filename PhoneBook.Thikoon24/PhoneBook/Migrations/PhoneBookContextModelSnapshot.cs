@@ -45,6 +45,21 @@ namespace PhoneBook.Migrations
                         {
                             CategoryId = 1,
                             Name = "Uncategorized"
+                        },
+                        new
+                        {
+                            CategoryId = 2,
+                            Name = "Family"
+                        },
+                        new
+                        {
+                            CategoryId = 3,
+                            Name = "Friends"
+                        },
+                        new
+                        {
+                            CategoryId = 4,
+                            Name = "Work"
                         });
                 });
 
@@ -79,6 +94,32 @@ namespace PhoneBook.Migrations
                         .IsUnique();
 
                     b.ToTable("Contacts");
+
+                    b.HasData(
+                        new
+                        {
+                            ContactId = 1,
+                            CategoryId = 2,
+                            Email = "alex.morgan@example.com",
+                            Name = "Alex Morgan",
+                            PhoneNumber = "+34623458575"
+                        },
+                        new
+                        {
+                            ContactId = 2,
+                            CategoryId = 3,
+                            Email = "jordan.lee@example.com",
+                            Name = "Jordan Lee",
+                            PhoneNumber = "+34635664321"
+                        },
+                        new
+                        {
+                            ContactId = 3,
+                            CategoryId = 4,
+                            Email = "casey.patel@example.com",
+                            Name = "Casey Patel",
+                            PhoneNumber = "+34622472864"
+                        });
                 });
 
             modelBuilder.Entity("PhoneBook.Models.Contact", b =>

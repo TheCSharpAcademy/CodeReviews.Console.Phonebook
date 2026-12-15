@@ -179,7 +179,7 @@ internal class MenuHandler(PhoneBookService phoneBookService, EmailSender emailS
 
     private async Task ViewCategoriesAsync()
     {
-        var categories = await _phoneBookService.GetAllCategoriesAsync();
+        var categories = (await _phoneBookService.GetAllCategoriesAsync()).Where(category => category.CategoryId != 1).ToList();
 
         if (categories.Count == 0)
         {
@@ -365,26 +365,26 @@ internal class MenuHandler(PhoneBookService phoneBookService, EmailSender emailS
                     }
                     break;
                 case Enums.UpdateContactOptions.UpdateCategory:
-                        var categories = (await _phoneBookService.GetAllCategoriesAsync())
-                            .Where(category => category.CategoryId != 1)
-                            .ToList();
+                    var categories = (await _phoneBookService.GetAllCategoriesAsync())
+                        .Where(category => category.CategoryId != 1)
+                        .ToList();
 
-                        if (categories.Count == 0)
-                        {
-                            categoryId = 1;
-                            categoryName = "Uncategorized";
-                            UserInput.ShowWarning(
-                                "No other categories are available. The contact will use Uncategorized.");
-                            break;
-                        }
-
-                        var category = UserInput.GetCategorySelectionInput(
-                            "Select a category for this contact:",
-                            categories);
-
-                        categoryId = category.CategoryId;
-                        categoryName = category.Name;
+                    if (categories.Count == 0)
+                    {
+                        categoryId = 1;
+                        categoryName = "Uncategorized";
+                        UserInput.ShowWarning(
+                            "No other categories are available. The contact will use Uncategorized.");
                         break;
+                    }
+
+                    var category = UserInput.GetCategorySelectionInput(
+                        "Select a category for this contact:",
+                        categories);
+
+                    categoryId = category.CategoryId;
+                    categoryName = category.Name;
+                    break;
                 case Enums.UpdateContactOptions.Confirm:
                     selectedContact.Name = name;
                     selectedContact.Email = email;
