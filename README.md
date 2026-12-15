@@ -24,7 +24,7 @@ Phonebook is a console-based contact management application with an interactive 
 1. Clone or download the repository:
 
 ```bash
-git clone <repository-url>
+git clone [<repository-url>](https://github.com/Thikoon24/CodeReviews.Console.Phonebook.git)
 cd CodeReviews.Console.Phonebook
 ```
 
