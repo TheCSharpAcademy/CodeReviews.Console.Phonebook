@@ -5,7 +5,6 @@ using Phonebook.UI;
 using Phonebook.DTO;
 using Phonebook.Services;
 using Phonebook.Extensions;
-using Microsoft.IdentityModel.Tokens;
 
 namespace Phonebook;
 
@@ -18,10 +17,40 @@ internal partial class UserInterface
         _contextOptions = contextOptions;
     }
 
-    public void MainMenuSelector()
+    public void CrudMenuSelector(Enums.ObjectType type)
     {
+        while (true)
         {
+            Displayer.CleanUI();
+            var db = new PhonebookContext(_contextOptions);
 
+            bool isContact = type == Enums.ObjectType.contact;
+            bool hasItems = isContact
+                    ? QueryOneContact(db) is not null
+                    : QueryOneContact(db) is not null;
+
+            var choices = hasItems
+                    ? Enum.GetValues<Enums.CrudMenuChoice>()
+                    : [Enums.CrudMenuChoice.add, Enums.CrudMenuChoice.mainMenu];
+
+
+            switch (selection)
+            {
+                case Enums.CrudMenuChoice.add:
+                    if (isContact) AddContact(); else AddCategory();
+                    break;
+                case Enums.CrudMenuChoice.add:
+                    if (isContact) EditContact(); else EditCategory();
+                    break;
+                case Enums.CrudMenuChoice.add:
+                    if (isContact) DeleteContact(); else DeleteCategory();
+                    break;
+                case Enums.CrudMenuChoice.add:
+                    if (isContact) AddContact(); else AddCategory();
+                    break;
+                case Enums.CrudMenuChoice.mainMenu:
+                    return;
+            }
         }
     }
 

@@ -111,4 +111,14 @@ internal class ChoicesPrompt
 
         return selection;
     }
+
+    internal static Enums.CrudMenuChoice CrudMenuSelect(string itemType, Enums.CrudMenuChoice[] choices)
+    {
+        return AnsiConsole.Prompt(
+            new SelectionPrompt<Enums.CrudMenuChoice>()
+            .Title($"[yellow]Manage {itemType}[/]")
+            .HighlightStyle(Color.Yellow)
+            .UseConverter(choice => choice.GetDisplayName())
+            .AddChoices(choices));
+    }
 }

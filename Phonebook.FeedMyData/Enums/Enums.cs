@@ -40,6 +40,21 @@ internal class Enums
     exit,
   }
 
+  internal enum CrudMenuChoice
+  {
+    [Display(Name = "Add")]
+    add,
+
+    [Display(Name = "Edit")]
+    edit,
+
+    [Display(Name = "Delete")]
+    delete,
+
+    [Display(Name = "Back")]
+    mainMenu,
+  }
+
   internal enum EditContact
   {
     [Display(Name = "Surname")]
@@ -53,6 +68,12 @@ internal class Enums
 
     [Display(Name = "Phone number")]
     phoneNumber,
+  }
+
+  internal enum ObjectType
+  {
+    contact,
+    category
   }
 
   internal enum PhoneValidation
