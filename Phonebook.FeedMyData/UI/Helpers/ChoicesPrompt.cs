@@ -26,6 +26,26 @@ internal class ChoicesPrompt
         return selection;
     }
 
+    internal static List<Category> MultiSelect(List<Category> categories, string title, Color color)
+    {
+        AnsiConsole.WriteLine();
+
+        Category empty = new();
+        empty.IdCategory = -1;
+
+        var selection = AnsiConsole.Prompt(
+        new MultiSelectionPrompt<Category>()
+        .Title($"[{color}]{title}[/]")
+        .HighlightStyle(color)
+        .InstructionsText($"[grey](Press <space> to toggle, <enter> to confirm, <escape> to cancel)[/]")
+        .UseConverter(entry => entry.Name)
+        .PageSize(20)
+        .AddChoices(categories)
+        .AddCancelResult(empty));
+
+        return selection;
+    }
+
     internal static List<Enums.EditContact> MultiSelect(string title, Color color)
     {
         AnsiConsole.WriteLine();
@@ -68,6 +88,25 @@ internal class ChoicesPrompt
         .HighlightStyle(color)
         .UseConverter(entry => ContactFormatter.Truncated(entry))
         .AddChoices(contacts)
+        .AddCancelResult(empty));
+
+        return selection;
+    }
+
+    internal static Category SingleSelect(List<Category> categories, string title, Color color)
+    {
+        AnsiConsole.WriteLine();
+
+        Category empty = new();
+        empty.IdCategory = -1;
+
+        var selection = AnsiConsole.Prompt(
+        new SelectionPrompt<Category>()
+        .PageSize(20)
+        .Title($"[{color}]{title}[/]")
+        .HighlightStyle(color)
+        .UseConverter(entry => entry.Name)
+        .AddChoices(categories)
         .AddCancelResult(empty));
 
         return selection;

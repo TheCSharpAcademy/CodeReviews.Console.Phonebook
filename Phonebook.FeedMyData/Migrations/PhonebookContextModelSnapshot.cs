@@ -15,7 +15,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261211151005_SeedContacts";
+    public override string LastMigrationId => "20261216215414_Log2";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -26,6 +26,39 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+        modelBuilder.Entity("Phonebook.Category", b =>
+            {
+                var idCategory = b.Property<int>("IdCategory")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(idCategory);
+
+                b.Property<string>("Name")
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("IdCategory");
+
+                b.ToTable("Categories", "phonebook");
+
+                b.HasData(
+                    new
+                    {
+                        IdCategory = 1,
+                        Name = "NA"
+                    },
+                    new
+                    {
+                        IdCategory = 2,
+                        Name = "Family"
+                    },
+                    new
+                    {
+                        IdCategory = 3,
+                        Name = "Friends"
+                    });
+            });
 
         modelBuilder.Entity("Phonebook.Contact", b =>
             {
@@ -38,6 +71,9 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Email")
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<int>("IdCategory")
+                    .HasColumnType("int");
+
                 b.Property<string>("Lastname")
                     .HasColumnType("nvarchar(max)");
 
@@ -49,6 +85,8 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("IdContact");
 
+                b.HasIndex("IdCategory");
+
                 b.ToTable("Contacts", "phonebook");
 
                 b.HasData(
@@ -56,6 +94,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 1,
                         Email = "min-ji52@icloud.com",
+                        IdCategory = 3,
                         Lastname = "Kim",
                         PhoneNumber = "+1-876 578 172 523 20",
                         Surname = "Min-ji"
@@ -64,6 +103,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 2,
                         Email = "elena-ferreira@tiscali.it",
+                        IdCategory = 3,
                         Lastname = "Ferreira",
                         PhoneNumber = "+98 773 262 542 70",
                         Surname = "Elena"
@@ -72,6 +112,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 3,
                         Email = "arjun.no@outlook.com",
+                        IdCategory = 3,
                         Lastname = "Nowak",
                         PhoneNumber = "+82 381 866 440 57",
                         Surname = "Arjun"
@@ -80,6 +121,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 4,
                         Email = "gab.garcia@hotmail.com",
+                        IdCategory = 2,
                         Lastname = "Garcia",
                         PhoneNumber = "+385 773 774 366 20",
                         Surname = "Gabriel"
@@ -88,6 +130,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 5,
                         Email = "min-ji.taylor@att.net",
+                        IdCategory = 2,
                         Lastname = "Taylor",
                         PhoneNumber = "+44 470 952 321 24",
                         Surname = "Min-ji"
@@ -96,6 +139,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 6,
                         Email = "i_co@optusnet.com.au",
+                        IdCategory = 1,
                         Lastname = "Costa",
                         PhoneNumber = "+39 832 696 928 74",
                         Surname = "Ingrid"
@@ -104,6 +148,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 7,
                         Email = "emr_tran@aol.com",
+                        IdCategory = 3,
                         Lastname = "Tran",
                         PhoneNumber = "+216 064 867 746 87",
                         Surname = "Emre"
@@ -112,6 +157,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 8,
                         Email = "isabella.kh@orange.fr",
+                        IdCategory = 3,
                         Lastname = "Khumalo",
                         PhoneNumber = "+92 873 530 537 00",
                         Surname = "Isabella"
@@ -120,6 +166,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 9,
                         Email = "ler.hassan@hotmail.es",
+                        IdCategory = 2,
                         Lastname = "Hassan",
                         PhoneNumber = "+84 785 616 882 88",
                         Surname = "Lerato"
@@ -128,6 +175,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 10,
                         Email = "james@126.com",
+                        IdCategory = 1,
                         Lastname = "Patel",
                         PhoneNumber = "+41 886 621 441 07",
                         Surname = "James"
@@ -136,6 +184,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 11,
                         Email = "marek_khumalo95@mail.com",
+                        IdCategory = 3,
                         Lastname = "Khumalo",
                         PhoneNumber = "+213 125 611 450 68",
                         Surname = "Marek"
@@ -144,6 +193,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 12,
                         Email = "ibrahim.adebayo63@bellsouth.net",
+                        IdCategory = 3,
                         Lastname = "Adebayo",
                         PhoneNumber = "+46 705 200 230 36",
                         Surname = "Ibrahim"
@@ -152,6 +202,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 13,
                         Email = "priya.petrenko33@protonmail.ch",
+                        IdCategory = 2,
                         Lastname = "Petrenko",
                         PhoneNumber = "+98 905 728 882 91",
                         Surname = "Priya"
@@ -160,6 +211,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 14,
                         Email = "johansson_fatima57@free.fr",
+                        IdCategory = 2,
                         Lastname = "Johansson",
                         PhoneNumber = "+41 932 542 593 32",
                         Surname = "Fatima"
@@ -168,6 +220,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 15,
                         Email = "olivia-mensah@xtra.co.nz",
+                        IdCategory = 1,
                         Lastname = "Mensah",
                         PhoneNumber = "+256 834 693 102 01",
                         Surname = "Olivia"
@@ -176,6 +229,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 16,
                         Email = "petrova.aino@outlook.de",
+                        IdCategory = 3,
                         Lastname = "Petrova",
                         PhoneNumber = "+82 985 948 520 72",
                         Surname = "Aino"
@@ -184,6 +238,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 17,
                         Email = "elena@hotmail.com",
+                        IdCategory = 2,
                         Lastname = "Fernandez",
                         PhoneNumber = "+994 480 307 981 64",
                         Surname = "Elena"
@@ -192,6 +247,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 18,
                         Email = "v_min-ji@charter.net",
+                        IdCategory = 2,
                         Lastname = "Virtanen",
                         PhoneNumber = "+372 058 208 886 22",
                         Surname = "Min-ji"
@@ -200,6 +256,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 19,
                         Email = "muller.freja@cox.net",
+                        IdCategory = 1,
                         Lastname = "Muller",
                         PhoneNumber = "+977 314 611 116 42",
                         Surname = "Freja"
@@ -208,10 +265,27 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
                     {
                         IdContact = 20,
                         Email = "aydın.noah@yahoo.com",
+                        IdCategory = 1,
                         Lastname = "Aydın",
                         PhoneNumber = "+91 028 823 166 41",
                         Surname = "Noah"
                     });
+            });
+
+        modelBuilder.Entity("Phonebook.Contact", b =>
+            {
+                b.HasOne("Phonebook.Category", "Category")
+                    .WithMany("Contacts")
+                    .HasForeignKey("IdCategory")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Category");
+            });
+
+        modelBuilder.Entity("Phonebook.Category", b =>
+            {
+                b.Navigation("Contacts");
             });
 #pragma warning restore 612, 618
     }

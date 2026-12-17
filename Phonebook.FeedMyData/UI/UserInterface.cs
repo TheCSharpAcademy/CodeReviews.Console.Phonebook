@@ -2,9 +2,10 @@ using Microsoft.EntityFrameworkCore;
 using Spectre.Console;
 using Phonebook.Data;
 using Phonebook.UI;
+using Phonebook.DTO;
 using Phonebook.Services;
 using Phonebook.Extensions;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Phonebook;
 
@@ -45,7 +46,7 @@ internal partial class UserInterface
             switch (selection)
             {
                 case Enums.MenuChoice.viewItems:
-                    ViewAll();
+                    ViewContacts();
                     break;
 
                 case Enums.MenuChoice.searchItems:
@@ -53,15 +54,15 @@ internal partial class UserInterface
                     break;
 
                 case Enums.MenuChoice.addItem:
-                    AddItem();
+                    AddContact();
                     break;
 
                 case Enums.MenuChoice.editItem:
-                    EditItem();
+                    EditContact();
                     break;
 
                 case Enums.MenuChoice.deleteItem:
-                    DeleteItem();
+                    DeleteContact();
                     break;
 
                 case Enums.MenuChoice.exit:
@@ -70,11 +71,14 @@ internal partial class UserInterface
         }
     }
 
-    private void ViewAll()
+    private void ViewContacts()
     {
         using var db = new PhonebookContext(_contextOptions);
         List<Contact> contacts = QueryContacts(db).OrderBy(c => c.Lastname).ToList();
-        Displayer.PrintTable(contacts, "Contacts", Color.Yellow);
+        Displayer.PrintTable(
+            ContactMapper.MapToDTO(contacts),
+            "Contacts",
+             Color.Yellow);
 
         Displayer.GoBackPressKey();
     }
@@ -85,15 +89,19 @@ internal partial class UserInterface
         AnsiConsole.MarkupLine($"[{color}]... Search ...[/]\n");
 
         using var db = new PhonebookContext(_contextOptions);
-        List<Contact> searchResult = QueryContacts(db);
+
+        List<Contact> searchResult = SearchContacts(db);
         if (searchResult.Count() == 0)
             return;
 
-        Displayer.PrintTable(searchResult, "Result", color);
+        Displayer.PrintTable(
+            ContactMapper.MapToDTO(searchResult),
+            "Result",
+            color);
         Displayer.GoBackPressKey();
     }
 
-    private void AddItem()
+    private void AddContact()
     {
         Color color = Color.Green;
 
@@ -107,7 +115,10 @@ internal partial class UserInterface
             string phoneNumber = UserInput.GetPhoneNumber();
             Contact newContact = new(surname, lastname, phoneNumber, email);
 
-            Displayer.PrintTable(newContact, "New Contact", color);
+            Displayer.PrintTable(
+                ContactMapper.MapToDTO(newContact),
+                "New Contact",
+                color);
 
             if (AnsiConsole.Confirm("Add the contact to the Phonebook?"))
             {
@@ -116,6 +127,9 @@ internal partial class UserInterface
                 SaveChanges(db);
                 AnsiConsole.MarkupLine($"[{color}]The contact has been added.[/]");
             }
+            else
+                AnsiConsole.MarkupLine($"The new category has been discarded.");
+
             AnsiConsole.WriteLine();
             if (!AnsiConsole.Confirm($"\n[{color}]Add[/] another contact?"))
                 break;
@@ -125,7 +139,45 @@ internal partial class UserInterface
         }
     }
 
-    private void EditItem()
+    private void AddCategory()
+    {
+        Color color = Color.Green;
+
+        while (true)
+        {
+            AnsiConsole.MarkupLine($"[{color}][bold]+ New Category +[/][/]\n");
+            using var db = new PhonebookContext(_contextOptions);
+            string name = UserInput.GetCategory();
+
+            while (QueryCategory(db).Any(c => c.Name.CleanUp() == name.CleanUp()))
+            {
+                AnsiConsole.MarkupLine($"[red]The category already exists.[/]");
+                if (!AnsiConsole.Confirm("Enter another category with 'y' or cancel with 'n'."))
+                {
+                    Displayer.GoBackPressKey();
+                    return;
+                }
+            }
+
+            if (AnsiConsole.Confirm("Add the Category to the Phonebook?"))
+            {
+                db.Add(new Category(name));
+                SaveChanges(db);
+                AnsiConsole.MarkupLine($"[{color}]The category has been added.[/]");
+            }
+            else
+                AnsiConsole.MarkupLine($"The new category has been discarded.");
+
+            AnsiConsole.WriteLine();
+            if (!AnsiConsole.Confirm($"\n[{color}]Add[/] another category?"))
+                break;
+
+            AnsiConsole.WriteLine("-------------------------------------");
+            AnsiConsole.WriteLine();
+        }
+    }
+
+    private void EditContact()
     {
         Color color = Color.Blue;
 
@@ -172,7 +224,10 @@ internal partial class UserInterface
 
     private void EditContactFlow(Contact selection, Color color, PhonebookContext db)
     {
-        Displayer.PrintTable(selection, "Selected Contact", Color.White);
+        Displayer.PrintTable(
+            ContactMapper.MapToDTO(selection),
+            "Selected Contact",
+            Color.White);
 
         Contact edited = new Contact
         {
@@ -192,7 +247,10 @@ internal partial class UserInterface
         if (toEdit.Contains(Enums.EditContact.phoneNumber))
             edited.PhoneNumber = UserInput.GetPhoneNumber();
 
-        Displayer.PrintTable(edited, "Edited Contact", color);
+        Displayer.PrintTable(
+            ContactMapper.MapToDTO(edited),
+            "Edited Contact",
+            color);
 
         if (AnsiConsole.Confirm($"[{color}]Confirm the changes?[/]"))
         {
@@ -210,14 +268,44 @@ internal partial class UserInterface
         Displayer.GoBackPressKey();
     }
 
-    private void DeleteItem()
+
+    private void EditCategory()
+    {
+        Color color = Color.Blue;
+
+        while (true)
+        {
+            Displayer.CleanUI();
+            AnsiConsole.MarkupLine($"[{color}][bold] * Edit Category *[/][/]\n");
+
+            using var db = new PhonebookContext(_contextOptions);
+            List<Category> categories = QueryCategory(db).OrderBy(c => c.Name).ToList();
+
+            Category selection = ChoicesPrompt.SingleSelect(categories, $"Select the category to [{color}]edit[/]:", color);
+            if (selection.IdCategory == -1)
+                break;
+
+            string edited = UserInput.GetCategory();
+            if (AnsiConsole.Confirm("Confirm the edit?"))
+            {
+                selection.Name = edited;
+                SaveChanges(db);
+            }
+            else
+                AnsiConsole.MarkupLine($"The changes have been discarded.");
+
+            Displayer.GoBackPressKey();
+        }
+    }
+
+    private void DeleteContact()
     {
         Color color = Color.Red;
 
         while (true)
         {
             Displayer.CleanUI();
-            AnsiConsole.MarkupLine($"[{color}][bold] x Delete Contact x[/][/]\n");
+            AnsiConsole.MarkupLine($"[{color}][bold]x Delete Contact x[/][/]\n");
 
             List<Contact> contacts;
             List<Contact> selection;
@@ -235,7 +323,7 @@ internal partial class UserInterface
                     if (selection.Any(c => c.IdContact == -1))
                         break;
 
-                    DeletionConfirmationFlow(selection, color, db);
+                    DeleteContactConfirmation(selection, color, db);
                     break;
 
                 case Enums.SubMenuChoice.viewAll:
@@ -245,7 +333,7 @@ internal partial class UserInterface
                     if (selection.Any(c => c.IdContact == -1))
                         break;
 
-                    DeletionConfirmationFlow(selection, color, db);
+                    DeleteContactConfirmation(selection, color, db);
                     break;
 
                 case Enums.SubMenuChoice.deleteAll:
@@ -264,7 +352,6 @@ internal partial class UserInterface
                                     throw;
                             }
 
-
                             AnsiConsole.MarkupLine($"[green]The contacts have been deleted.[/]");
 
                             Displayer.GoBackPressKey();
@@ -280,9 +367,12 @@ internal partial class UserInterface
         }
     }
 
-    private void DeletionConfirmationFlow(List<Contact> selection, Color color, PhonebookContext db)
+    private void DeleteContactConfirmation(List<Contact> selection, Color color, PhonebookContext db)
     {
-        Displayer.PrintTable(selection, "Contacts to Delete", color);
+        Displayer.PrintTable(
+            ContactMapper.MapToDTO(selection),
+            "Contacts to Delete",
+            color);
 
         if (AnsiConsole.Confirm($"Are you sure you want to [{color}]delete[/] the selection?"))
         {
@@ -290,6 +380,38 @@ internal partial class UserInterface
                 db.Remove(c);
             SaveChanges(db);
             AnsiConsole.MarkupLine($"The contacts have been [green]sucessfully[/] [{color}]deleted.[/]");
+        }
+    }
+
+    private void DeleteCategory()
+    {
+        Color color = Color.Red;
+
+        while (true)
+        {
+            Displayer.CleanUI();
+            AnsiConsole.MarkupLine($"[{color}][bold]x Delete Category x[/][/]\n");
+
+            using var db = new PhonebookContext(_contextOptions);
+            List<Category> categories = QueryCategory(db).OrderBy(c => c.Name).ToList();
+
+            List<Category> selection = ChoicesPrompt.MultiSelect(categories, $"Select the category to [{color}]delete[/]:", color);
+            if (selection.Any(c => c.IdCategory == -1))
+                break;
+
+            AnsiConsole.MarkupLine($"[{color}]Contacts to Delete[/]");
+            foreach (Category c in selection)
+                AnsiConsole.WriteLine(c.Name);
+
+            if (AnsiConsole.Confirm($"Are you sure you want to [{color}]delete[/] the selection?"))
+            {
+                foreach (Category c in selection)
+                    db.Remove(c);
+                SaveChanges(db);
+                AnsiConsole.MarkupLine($"The categories have been [green]sucessfully[/] [{color}]deleted.[/]");
+            }
+
+            Displayer.GoBackPressKey();
         }
     }
 

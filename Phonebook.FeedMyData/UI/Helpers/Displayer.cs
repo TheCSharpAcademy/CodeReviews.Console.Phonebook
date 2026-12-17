@@ -5,7 +5,7 @@ namespace Phonebook;
 
 internal class Displayer
 {
-    internal static void PrintTable(List<Contact> tableData, string title, Color color)
+    internal static void PrintTable(List<ContactDTO> tableData, string title, Color color)
     {
         AnsiConsole.WriteLine();
 
@@ -14,19 +14,21 @@ internal class Displayer
             .AddColumn("Last Name")
             .AddColumn("Surname")
             .AddColumn("Email")
-            .AddColumn("Phone Number");
+            .AddColumn("Phone Number")
+            .AddColumn("Category");
 
         foreach (var entry in tableData)
             table.AddRow(
                 entry.Lastname,
                 entry.Surname,
                 entry.Email,
-                entry.PhoneNumber);
+                entry.PhoneNumber,
+                entry.CategoryName);
 
         AnsiConsole.Write(table);
     }
 
-    internal static void PrintTable(Contact entry, string title, Color color)
+    internal static void PrintTable(ContactDTO entry, string title, Color color)
     {
         AnsiConsole.WriteLine();
 
@@ -35,13 +37,15 @@ internal class Displayer
             .AddColumn("Last Name")
             .AddColumn("Surname")
             .AddColumn("Email")
-            .AddColumn("Phone Number");
+            .AddColumn("Phone Number")
+            .AddColumn("Category");
 
         table.AddRow(
             entry.Lastname,
             entry.Surname,
             entry.Email,
-            entry.PhoneNumber);
+            entry.PhoneNumber,
+            entry.CategoryName);
 
         AnsiConsole.Write(table);
     }

@@ -18,10 +18,10 @@ public class Program
                 UserInterface ui = new(ProjectConfig.ContextOptions);
                 ui.MainMenu();
             }
-            catch (Microsoft.Data.SqlClient.SqlException)
+            catch (Microsoft.Data.SqlClient.SqlException ex)
             {
                 if (!UserInterface.RetryFatalError(
-                    "The database is unavailable. Check the connection and try again (5 times max)."))
+                    $"{ex.Message}\nThe database is unavailable. Check the connection and try again (5 times max)."))
                     break;
             }
         }

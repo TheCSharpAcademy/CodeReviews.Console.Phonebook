@@ -16,6 +16,11 @@ internal static class UserInput
         return AnsiConsole.Ask<string>("Enter a last name:").CleanCapitalization();
     }
 
+    internal static string GetCategory()
+    {
+        return AnsiConsole.Ask<string>("Enter the category's name").CleanCapitalization();
+    }
+
     internal static string GetEmail()
     {
         string email = AnsiConsole.Ask<string>("Enter an email [grey](example@domain.com)[/]:");

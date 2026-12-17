@@ -47,6 +47,25 @@ internal partial class UserInterface
             }
     }
 
+    private List<Category> QueryCategory(PhonebookContext db)
+    {
+        while (true)
+            try
+            {
+                return db.Categories.ToList();
+            }
+            catch (DbUpdateException)
+            {
+                if (!RetryDBUpdateError("We could not respond to the demand. An error came from the database."))
+                    return new List<Category>();
+            }
+            catch (SqlException)
+            {
+                if (!RetryDBUpdateError("Connection lost to the database."))
+                    throw;
+            }
+    }
+
     internal static bool RetryFatalError(string message)
     {
         AnsiConsole.MarkupLine($"[red]{Markup.Escape(message)}[/]");
