@@ -1,14 +1,9 @@
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-
 namespace Phonebook;
 
 internal class Contact
 {
-    [Key]
     public int IdContact { get; set; }
 
-    [ForeignKey("Category")]
     public int IdCategory { get; set; }
     public virtual Category? Category { get; set; }
 

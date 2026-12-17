@@ -16,9 +16,20 @@ internal class PhonebookContext : DbContext
     {
         modelBuilder.HasDefaultSchema("phonebook");
         modelBuilder.Seed();
+        modelBuilder.Entity<Category>()
+            .HasKey(c => c.IdCategory);
         modelBuilder.Entity<Contact>()
-            .HasOne(c => c.IdContact)
-            .OnDelete(DeleteBehavior.ClientCascade)
+            .HasKey(c => c.IdContact);
+        modelBuilder.Entity<Contact>()
+            .HasOne(contact => contact.Category)
+            .WithMany(category => category.Contacts)
+            .HasForeignKey(contact => contact.IdCategory)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Contact>()
+            .HasOne
+
+        // .OnDelete(DeleteBehavior.ClientCascade)
         //Continue here( cascading)
     }
 
