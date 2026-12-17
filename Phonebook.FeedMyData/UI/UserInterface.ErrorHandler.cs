@@ -67,17 +67,17 @@ internal partial class UserInterface
     }
 
 
-    private Contact QueryOneContact(PhonebookContext db)
+    private Category QueryOneCategory(PhonebookContext db)
     {
         while (true)
             try
             {
-                return db.Contacts.FirstOrDefault();
+                return db.Categories.FirstOrDefault();
             }
             catch (DbUpdateException)
             {
                 if (!RetryDBUpdateError("We could not respond to the demand. An error came from the database."))
-                    return new Contact();
+                    return new Category();
             }
             catch (SqlException)
             {

@@ -33,20 +33,21 @@ internal partial class UserInterface
                     ? Enum.GetValues<Enums.CrudMenuChoice>()
                     : [Enums.CrudMenuChoice.add, Enums.CrudMenuChoice.mainMenu];
 
+            var selection = ChoicesPrompt.CrudMenuSelect(
+                isContact ? "Contact" : "Category",
+                choices);
+
 
             switch (selection)
             {
                 case Enums.CrudMenuChoice.add:
                     if (isContact) AddContact(); else AddCategory();
                     break;
-                case Enums.CrudMenuChoice.add:
+                case Enums.CrudMenuChoice.edit:
                     if (isContact) EditContact(); else EditCategory();
                     break;
-                case Enums.CrudMenuChoice.add:
+                case Enums.CrudMenuChoice.delete:
                     if (isContact) DeleteContact(); else DeleteCategory();
-                    break;
-                case Enums.CrudMenuChoice.add:
-                    if (isContact) AddContact(); else AddCategory();
                     break;
                 case Enums.CrudMenuChoice.mainMenu:
                     return;
