@@ -25,12 +25,6 @@ internal class PhonebookContext : DbContext
             .WithMany(category => category.Contacts)
             .HasForeignKey(contact => contact.IdCategory)
             .OnDelete(DeleteBehavior.Cascade);
-
-        modelBuilder.Entity<Contact>()
-            .HasOne
-
-        // .OnDelete(DeleteBehavior.ClientCascade)
-        //Continue here( cascading)
     }
 
     // DbContextOptionsBuilder is in 'ProjectConfig.cs'
