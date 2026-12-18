@@ -15,7 +15,7 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261216215414_Log2";
+    public override string LastMigrationId => "20261218222625_Creation";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -23,6 +23,9 @@ partial class PhonebookContextModelSnapshot : ModelSnapshot
         modelBuilder
             .HasDefaultSchema("phonebook")
             .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("Proxies:ChangeTracking", false)
+            .HasAnnotation("Proxies:CheckEquality", false)
+            .HasAnnotation("Proxies:LazyLoading", true)
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);

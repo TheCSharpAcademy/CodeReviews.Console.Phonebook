@@ -11,8 +11,8 @@ using Phonebook.Data;
 namespace Phonebook.FeedMyData.Migrations;
 
 [DbContext(typeof(PhonebookContext))]
-[Migration("20261216215414_Log2")]
-partial class _20261216215414_Log2
+[Migration("20261218222625_Creation")]
+partial class _20261218222625_Creation
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -21,6 +21,9 @@ partial class _20261216215414_Log2
         modelBuilder
             .HasDefaultSchema("phonebook")
             .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("Proxies:ChangeTracking", false)
+            .HasAnnotation("Proxies:CheckEquality", false)
+            .HasAnnotation("Proxies:LazyLoading", true)
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
