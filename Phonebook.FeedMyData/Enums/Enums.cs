@@ -6,34 +6,34 @@ internal class Enums
 {
   internal enum MenuChoice
   {
-    [Display(Name = "View all your contacts")]
+    [Display(Name = "Add a first Contact")]
+    addFirstContact,
+
+    [Display(Name = "[MediumPurple]View[/] contacts")]
     viewItems,
 
-    [Display(Name = "[yellow]Search[/] a contact")]
+    [Display(Name = "[MediumPurple]Do a search[/]")]
     searchItems,
 
-    [Display(Name = "[green]Add[/] contacts")]
-    addItem,
+    [Display(Name = "[yellow]Manage[/] contacts")]
+    manageContact,
 
-    [Display(Name = "[blue]Edit[/] contacts")]
-    editItem,
-
-    [Display(Name = "[red]Delete[/] contacts")]
-    deleteItem,
+    [Display(Name = "[yellow]Manage[/] categories")]
+    manageCategories,
 
     [Display(Name = "Exit")]
     exit,
   }
 
-  internal enum SubMenuChoice
+  internal enum CrudSubMenuChoice
   {
-    [Display(Name = "Use a search filter")]
-    searchFilter,
-
-    [Display(Name = "View all")]
+    [Display(Name = "[MediumPurple]View[/] all")]
     viewAll,
 
-    [Display(Name = "Delete all")]
+    [Display(Name = "[MediumPurple]Do a search[/]")]
+    searchFilter,
+
+    [Display(Name = "[IndianRed]Delete[/] all")]
     deleteAll,
 
     [Display(Name = "Cancel")]
@@ -42,17 +42,33 @@ internal class Enums
 
   internal enum CrudMenuChoice
   {
-    [Display(Name = "Add")]
-    add,
 
-    [Display(Name = "Edit")]
-    edit,
+    [Display(Name = "[MediumPurple]View[/] items")]
+    viewItem,
 
-    [Display(Name = "Delete")]
-    delete,
+    [Display(Name = "[green]Add[/] items")]
+    addItem,
 
-    [Display(Name = "Back")]
+    [Display(Name = "[blue]Edit[/] items")]
+    editItem,
+
+    [Display(Name = "[red]Delete[/] items")]
+    deleteItem,
+
+    [Display(Name = "Go back")]
     mainMenu,
+  }
+
+  internal enum MainMenuChoices
+  {
+    [Display(Name = "[MediumPurple]Study[/]")]
+    study,
+
+    [Display(Name = "[MediumPurple]View study[/] sessions")]
+    studyView,
+
+    [Display(Name = "Exit")]
+    exit,
   }
 
   internal enum EditContact
@@ -68,6 +84,9 @@ internal class Enums
 
     [Display(Name = "Phone number")]
     phoneNumber,
+
+    [Display(Name = "Category")]
+    category,
   }
 
   internal enum ObjectType

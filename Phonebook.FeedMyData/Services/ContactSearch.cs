@@ -11,9 +11,7 @@ internal static class ContactSearch
 
         foreach (Contact c in contacts)
         {
-            if (c.Category.Name.Replace(" ", "").Contains(keyword, StringComparison.OrdinalIgnoreCase))
-                result.Add(c);
-            else if (c.Lastname.Replace(" ", "").Contains(keyword, StringComparison.OrdinalIgnoreCase))
+            if (c.Lastname.Replace(" ", "").Contains(keyword, StringComparison.OrdinalIgnoreCase))
                 result.Add(c);
             else if (c.Surname.Replace(" ", "").Contains(keyword, StringComparison.OrdinalIgnoreCase))
                 result.Add(c);
@@ -22,6 +20,6 @@ internal static class ContactSearch
             else if (c.PhoneNumber.Replace(" ", "").Contains(keyword, StringComparison.OrdinalIgnoreCase))
                 result.Add(c);
         }
-        return result;
+        return result.OrderBy(c => c.Lastname).ToList();
     }
 }

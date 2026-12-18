@@ -14,12 +14,12 @@ internal class Contact
 
     public Contact() { }
 
-    public Contact(string surname, string lastname, string phoneNumber, string email, int idCategory = 1)
+    public Contact(string surname, string lastname, string phoneNumber, string email, Category? category = null)
     {
         Surname = surname;
         Lastname = lastname;
         PhoneNumber = phoneNumber;
         Email = email;
-        IdCategory = idCategory;
+        Category = category;
     }
 }

@@ -1,7 +1,7 @@
 using Phonebook.DTO;
 using Spectre.Console;
 
-namespace Phonebook;
+namespace Phonebook.UI;
 
 internal class Displayer
 {

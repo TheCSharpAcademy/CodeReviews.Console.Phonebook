@@ -2,7 +2,7 @@ using Spectre.Console;
 using Phonebook.Services;
 using Phonebook.Extensions;
 
-namespace Phonebook;
+namespace Phonebook.UI;
 
 internal class ChoicesPrompt
 {
@@ -57,19 +57,20 @@ internal class ChoicesPrompt
         .InstructionsText($"[grey](Press <space> to toggle, <enter> to confirm, <escape> to cancel)[/]")
         .UseConverter(entry => entry.GetDisplayName())
         .PageSize(10)
-        .AddChoices(Enum.GetValues<Enums.EditContact>()));
+        .AddChoices(Enum.GetValues<Enums.EditContact>())
+        .AddCancelResult());
 
         return selection;
     }
 
-    internal static Enums.SubMenuChoice SingleSelect(string title, Color color)
+    internal static Enums.CrudSubMenuChoice SingleSelect(Enums.CrudSubMenuChoice[] choices, string title, Color color)
     {
         var selection = AnsiConsole.Prompt(
-        new SelectionPrompt<Enums.SubMenuChoice>()
+        new SelectionPrompt<Enums.CrudSubMenuChoice>()
         .PageSize(20)
         .HighlightStyle(color)
         .UseConverter(entry => entry.GetDisplayName())
-        .AddChoices(Enum.GetValues<Enums.SubMenuChoice>()));
+        .AddChoices(choices));
 
         return selection;
     }

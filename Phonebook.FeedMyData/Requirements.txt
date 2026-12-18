@@ -1,0 +1,18 @@
+x This is an application where you should record contacts with their phone numbers.
+x Users should be able to Add, Delete, Update and Read from a database, using the console.
+x You need to use Entity Framework. ADO.NET, Dapper and any other ORM aren't allowed.
+x Your code should contain a base Contact class with at least name, email and phone number properties.
+* You should validate e-mails and phone numbers and let the user know what formats are expected.
+* Make sure you handle errors so the app doesn't crash unexpectedly in case EF or the database have problems.
+* You should use Code-First Approach, which means EF will create the database schema for you.
+* You should seed data using Entity Framework so the user has some contacts to start with.
+Include a README with instructions on how to run the project, what the app does, how it works, and your architectural choices. Most importantly, include clear setup and run instructions and a reflection on your development experience, written in your own words.
+
+* Handles No contact
+
+
+NOPE - Create a functionality that allows users to add the contact's e-mail address and send an e-mail message from the app.
+NOPE - What if you want to send not only e-mails but SMS?
+* Expand the app by creating categories of contacts (i.e. Family, Friends, Work, etc).
+
+Create a unit tests project and test your validation methods. Pass several invalid and valid inputs to make sure your validation works as expected.

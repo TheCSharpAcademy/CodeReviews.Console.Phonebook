@@ -9,11 +9,6 @@ internal static class ModelBuilderExtensions
         modelBuilder.Entity<Category>().HasData(
                 new Category
                 {
-                    IdCategory = 1,
-                    Name = "NA"
-                },
-                new Category
-                {
                     IdCategory = 2,
                     Name = "Family"
                 },

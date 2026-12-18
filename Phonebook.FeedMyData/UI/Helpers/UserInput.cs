@@ -16,9 +16,9 @@ internal static class UserInput
         return AnsiConsole.Ask<string>("Enter a last name:").CleanCapitalization();
     }
 
-    internal static string GetCategory()
+    internal static string GetCategoryName()
     {
-        return AnsiConsole.Ask<string>("Enter the category's name").CleanCapitalization();
+        return AnsiConsole.Ask<string>("Enter the category's name:").CleanCapitalization();
     }
 
     internal static string GetEmail()
@@ -57,5 +57,4 @@ internal static class UserInput
         }
         return ContactFormatter.Phone(phoneNumber);
     }
-
 }

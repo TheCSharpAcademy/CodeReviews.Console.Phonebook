@@ -11,20 +11,27 @@ internal class PhonebookContext : DbContext
     public PhonebookContext(DbContextOptions<PhonebookContext> options)
         : base(options) { }
 
-    // Create content in a custom schema & Seed
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema("phonebook");
-        modelBuilder.Seed();
+
         modelBuilder.Entity<Category>()
             .HasKey(c => c.IdCategory);
+
+        // Default category
+        modelBuilder.Entity<Category>().HasData(
+            new Category { IdCategory = 1, Name = "NA" });
+
         modelBuilder.Entity<Contact>()
             .HasKey(c => c.IdContact);
+
         modelBuilder.Entity<Contact>()
             .HasOne(contact => contact.Category)
             .WithMany(category => category.Contacts)
             .HasForeignKey(contact => contact.IdCategory)
             .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Seed();
     }
 
     // DbContextOptionsBuilder is in 'ProjectConfig.cs'
