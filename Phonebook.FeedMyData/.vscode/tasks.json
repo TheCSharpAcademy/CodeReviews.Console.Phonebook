@@ -2,11 +2,44 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"type": "dotnet",
-			"task": "build",
-			"group": "build",
-			"problemMatcher": [],
-			"label": "build"
+			"label": "test",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"test",
+				"--project",
+				"${workspaceFolder}/Test/Phonebook.FeedMyData.Tests.csproj"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "build",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"${workspaceFolder}/Project/Phonebook.FeedMyData.csproj"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "test then build", // build if test succeed
+			"dependsOn": [
+				"test",
+				"build"
+			],
+			"dependsOrder": "sequence"
+		},
+		{
+			"label": "test and build", // build in any case
+			"type": "process",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"dotnet test --project \"${workspaceFolder}/Test/Phonebook.FeedMyData.Tests.csproj\"; $testExit = $LASTEXITCODE; if ($testExit -ne 0) { Write-Warning 'Tests failed; building anyway.' }; dotnet build \"${workspaceFolder}/Project/Phonebook.FeedMyData.csproj\"; exit $LASTEXITCODE"
+			],
+			"problemMatcher": []
 		}
 	]
 }

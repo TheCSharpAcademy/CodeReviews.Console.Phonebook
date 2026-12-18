@@ -1,6 +1,5 @@
 using System.ComponentModel.DataAnnotations;
 using PhoneNumbers;
-using Spectre.Console;
 
 namespace Phonebook.Services;
 

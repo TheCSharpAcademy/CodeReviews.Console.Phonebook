@@ -4,7 +4,7 @@ namespace Phonebook;
 
 internal class Enums
 {
-  internal enum MenuChoice
+  public enum MenuChoice
   {
     [Display(Name = "Add a first Contact")]
     addFirstContact,
@@ -25,7 +25,7 @@ internal class Enums
     exit,
   }
 
-  internal enum CrudSubMenuChoice
+  public enum CrudSubMenuChoice
   {
     [Display(Name = "[MediumPurple]View[/] all")]
     viewAll,
@@ -40,7 +40,7 @@ internal class Enums
     exit,
   }
 
-  internal enum CrudMenuChoice
+  public enum CrudMenuChoice
   {
 
     [Display(Name = "[MediumPurple]View[/] items")]
@@ -59,7 +59,7 @@ internal class Enums
     mainMenu,
   }
 
-  internal enum MainMenuChoices
+  public enum MainMenuChoices
   {
     [Display(Name = "[MediumPurple]Study[/]")]
     study,
@@ -71,7 +71,7 @@ internal class Enums
     exit,
   }
 
-  internal enum EditContact
+  public enum EditContact
   {
     [Display(Name = "Surname")]
     surname,
@@ -89,13 +89,13 @@ internal class Enums
     category,
   }
 
-  internal enum ObjectType
+  public enum ObjectType
   {
     contact,
     category
   }
 
-  internal enum PhoneValidation
+  public enum PhoneValidation
   {
     Valid,
     MissingPrefix,
