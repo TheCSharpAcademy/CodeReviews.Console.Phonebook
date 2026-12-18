@@ -1,6 +1,5 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Proxies;
 using Phonebook.Data;
 
 namespace Phonebook.Config;

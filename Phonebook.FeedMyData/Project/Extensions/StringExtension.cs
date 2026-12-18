@@ -1,5 +1,3 @@
-using PhoneNumbers;
-
 namespace Phonebook.Extensions;
 
 public static class StringExtensions
