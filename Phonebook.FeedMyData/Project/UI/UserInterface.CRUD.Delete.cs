@@ -112,6 +112,11 @@ internal partial class UserInterface
             AnsiConsole.MarkupLine($"The categories have been [green]sucessfully[/] [{color}]deleted.[/]");
         }
 
+        else
+        {
+            AnsiConsole.MarkupLine($"The operation has been cancelled.");
+        }
+
         Displayer.GoBackPressKey();
     }
 }

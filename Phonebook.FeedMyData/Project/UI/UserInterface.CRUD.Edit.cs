@@ -116,9 +116,11 @@ internal partial class UserInterface
         {
             selection.Name = edited;
             SaveChanges(db);
+            AnsiConsole.MarkupLine($"The category has been [green]sucessfully[/] [{color}]edited.[/]");
+
         }
         else
-            AnsiConsole.MarkupLine($"[red]The changes have been discarded.[/]");
+            AnsiConsole.MarkupLine($"[red]The change has been discarded.[/]");
 
         Displayer.GoBackPressKey();
     }
